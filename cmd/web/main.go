@@ -4,6 +4,7 @@ import (
 	"log/slog"
 	"net/http"
 	"os"
+	"time"
 )
 
 type application struct {
@@ -17,9 +18,18 @@ func main() {
 		logger: logger,
 	}
 
-	logger.Info("starting server", "addr", ":4000")
+	srv := &http.Server{
+		Addr:              ":4000",
+		Handler:           app.routes(),
+		ErrorLog:          slog.NewLogLogger(logger.Handler(), slog.LevelError),
+		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       10 * time.Second,
+		WriteTimeout:      30 * time.Second,
+	}
 
-	err := http.ListenAndServe(":4000", app.routes())
+	logger.Info("starting server", "addr", srv.Addr)
+
+	err := srv.ListenAndServe()
 	logger.Error(err.Error())
 	os.Exit(1)
 }

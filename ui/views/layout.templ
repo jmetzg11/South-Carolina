@@ -2,18 +2,14 @@ package views
 
 templ layout(title string) {
 	<!DOCTYPE html>
-	<html>
+	<html lang="en">
 		<head>
 			<meta charset="utf-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1"/>
 			<title>{ title } . South Carolina</title>
+			<link rel="stylesheet" href="/static/css/main.css"/>
 		</head>
 		<body>
-			<nav>
-				<a href="/">Home</a>
-				<a href="representation">Representation</a>
-				<a href="/geography">Geography</a>
-			</nav>
 			<main>
 				{ children... }
 			</main>
