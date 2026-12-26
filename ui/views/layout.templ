@@ -1,0 +1,22 @@
+package views
+
+templ layout(title string) {
+	<!DOCTYPE html>
+	<html>
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+			<title>{ title } . South Carolina</title>
+		</head>
+		<body>
+			<nav>
+				<a href="/">Home</a>
+				<a href="representation">Representation</a>
+				<a href="/geography">Geography</a>
+			</nav>
+			<main>
+				{ children... }
+			</main>
+		</body>
+	</html>
+}

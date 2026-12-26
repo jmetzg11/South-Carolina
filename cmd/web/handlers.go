@@ -1,15 +1,11 @@
 package main
 
-import "net/http"
+import (
+	"net/http"
 
-func home(w http.ResponseWriter, r *http.Request) {
-	w.Write([]byte("Hello, South Carolina"))
-}
+	"github.com/jmetzg11/south-carolina/ui/views"
+)
 
-func geography(w http.ResponseWriter, r *http.Request) {
-	w.Write([]byte("Geography goes here"))
-}
-
-func representation(w http.ResponseWriter, r *http.Request) {
-	w.Write([]byte("Representation goes here"))
+func (app *application) home(w http.ResponseWriter, r *http.Request) {
+	views.Home().Render(r.Context(), w)
 }
