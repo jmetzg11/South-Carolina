@@ -7,5 +7,8 @@ import (
 )
 
 func (app *application) geography(w http.ResponseWriter, r *http.Request) {
-	views.Geography().Render(r.Context(), w)
+	err := views.Geography().Render(r.Context(), w)
+	if err != nil {
+		app.serverError(w, r, err)
+	}
 }

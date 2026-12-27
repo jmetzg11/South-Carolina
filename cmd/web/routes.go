@@ -6,7 +6,7 @@ import (
 	"github.com/jmetzg11/south-carolina/ui"
 )
 
-func (app *application) routes() *http.ServeMux {
+func (app *application) routes() http.Handler {
 	mux := http.NewServeMux()
 
 	mux.Handle("GET /static/", http.FileServerFS(ui.Files))
@@ -15,5 +15,7 @@ func (app *application) routes() *http.ServeMux {
 	mux.HandleFunc("GET /geography", app.geography)
 	mux.HandleFunc("GET /representation", app.representation)
 
-	return mux
+	mux.HandleFunc("/", app.notFound)
+
+	return app.logRequest(app.recoverPanic(commonHeaders(mux)))
 }

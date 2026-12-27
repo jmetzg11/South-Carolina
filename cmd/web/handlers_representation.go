@@ -7,5 +7,8 @@ import (
 )
 
 func (app *application) representation(w http.ResponseWriter, r *http.Request) {
-	views.Representation().Render(r.Context(), w)
+	err := views.Representation().Render(r.Context(), w)
+	if err != nil {
+		app.serverError(w, r, err)
+	}
 }
