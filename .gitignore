@@ -5,3 +5,7 @@ PLAN.md
 *_templ.go
 
 /tmp
+
+.env 
+.env.* 
+!.env.example
